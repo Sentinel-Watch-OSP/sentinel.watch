@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Sentinel Watch Only</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#aa2f47">
+  <!-- Self-contained: GitHub Pages serves this file at any missing URL, so no relative asset paths. -->
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --text:#18181b; --muted:#52525b; --accent:#aa2f47; --border:rgb(24 24 27/.1); }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111114; --text:#f4f4f5; --muted:#a1a1aa; --accent:#c63a56; --border:rgb(244 244 245/.12); } }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:1.5rem; background:var(--bg); color:var(--text);
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.6; text-align:center; }
+    main { max-width: 40rem; }
+    @media (max-width: 640px) { body { min-height:100dvh; place-items:start center; padding:1.5rem 1rem 2rem; }
+      nav a.primary { flex-basis:100%; justify-content:center; } nav { max-width:20rem; margin-left:auto; margin-right:auto; } nav a:not(.primary) { flex:1; justify-content:center; } }
+    .art { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:16px; margin:0 auto 1.25rem; }
+    .code { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; line-height: 1; margin: 0;
+            background: linear-gradient(120deg, #3f5efb, #fc466b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h1 { font-size: 1.6rem; margin: .5rem 0; }
+    p { color: var(--muted); }
+    nav { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; margin-top:1.5rem; }
+    a { display:inline-flex; align-items:center; min-height:48px; padding:.7rem 1.2rem; border-radius:12px; font-weight:700; text-decoration:none; border:2px solid var(--border); color:var(--text); }
+    a.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    a:focus-visible { outline:3px solid #3f5efb; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <picture>
+      <source srcset="/assets/img/404-surveyor.webp" type="image/webp" data-root-srcset="assets/img/404-surveyor.webp">
+      <img class="art" src="/assets/img/404-surveyor.png" data-root-src="assets/img/404-surveyor.png" width="1280" height="720" alt="A surveyor with a walking staff on a winding path below a castle passes a stone carved with a map, at dusk">
+    </picture>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p>The page you were looking for doesn’t exist or has moved.</p>
+    <nav aria-label="Helpful links">
+      <a class="primary" href="/" data-root="">Sentinel home</a>
+      <a href="/docs/" data-root="docs/">Docs</a>
+      <a href="/download/" data-root="download/">Download</a>
+    </nav>
+  </main>
+  <script>
+    // On a GitHub Pages *project* site (user.github.io/repo/) the site root is /repo/.
+    (function () {
+      var root = '/';
+      if (/\.github\.io$/.test(location.hostname)) {
+        var seg = location.pathname.split('/')[1];
+        if (seg) root = '/' + seg + '/';
+      }
+      document.querySelectorAll('[data-root]').forEach(function (a) { a.href = root + a.getAttribute('data-root'); });
+      if (root !== '/') {
+        document.querySelectorAll('[data-root-src]').forEach(function (i) { i.src = root + i.getAttribute('data-root-src'); });
+        document.querySelectorAll('[data-root-srcset]').forEach(function (s) { s.srcset = root + s.getAttribute('data-root-srcset'); });
+      }
+    })();
+  </script>
+</body>
+</html>
