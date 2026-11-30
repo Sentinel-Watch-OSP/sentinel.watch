@@ -1,0 +1,35 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Sentinel Watch: official onion address
+
+The official Tor onion address of the Sentinel Watch website (https://sentinel.watch) is:
+
+http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/
+
+It serves the same pages as https://sentinel.watch, from the public repository
+https://github.com/Sentinel-Watch-OSP/sentinel.watch
+
+Sentinel APKs are published at https://github.com/Sentinel-Watch-OSP/sentinel-android/releases
+Always verify an APK against SHA256SUMS and SHA256SUMS.asc before installing it.
+
+Any other address claiming to be the Sentinel Watch website is not ours.
+If this address ever changes, the new one will be announced in a new signed onion.txt.
+
+Signed by wanderingking072
+PGP key fingerprint: 01FE E827 374C DE45 0791  DC31 1077 741E 06A8 C385
+Date: 30 November 2026
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCgAdFiEEAf7oJzdM3kUHkdwxEHd0Hgaow4UFAmsNbrEACgkQEHd0Hgao
+w4XkIAv/WYhltZ1Fcj4YwyNRZG1YqksgTAX1kuct6Nd13Z2REw9ASZmEOLBJlSZa
+l1niO1meTJT+5ybCPqeRotgD+nflxmujIiSBX7r9/m2BFRvHYc+KFM0/HDk2e3zS
+angbwsYx0liing1keJ5WOhNqryKUCMwxUEyJXWf750bWg4DdLcY8x08t2D6ffWJ0
+B01/1sGTKssgFxsBA2zlSNBw3fNUfHUPVxmbsgKNWypsHEzuBAzFDUy+RnSfF1BD
+DCvIsR0Uw+/SlKdIjVydilKIMiyAV0bZrJSZ4u7NDr4KRH4YFBifd2/YL0LpGVtj
+gJx7jpeeHWA294DbzHjj9cDParTdww9wbw0YRk6TZkkWjX7jU+Z9zG1v7cT/SiUR
+Pky7cvMRlrCASbqXjfvTbcPObAhb9K1ToyFEfaXzH9jSmR2rr4xpYnkn/zU6AtB9
+HhGta0JKVMKfKKWzlgbDAQgtrgNEi+vwJzEgwWIfTb+XZskyrsFhQXfYemv96dMW
+P/APacQ3
+=jgQc
+-----END PGP SIGNATURE-----
