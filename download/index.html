@@ -33,7 +33,7 @@
   <meta name="apple-mobile-web-app-title" content="Sentinel Watch">
   <meta name="application-name" content="Sentinel Watch">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(location.hostname.endsWith('.onion'))document.documentElement.dataset.theme='dark'}catch(e){}</script>
-  <script type="module" crossorigin src="../bundle/main-Hhu26sKe.js"></script>
+  <script type="module" crossorigin src="../bundle/main-BYRZfz_e.js"></script>
   <link rel="stylesheet" crossorigin href="../bundle/main-BjCMXEJN.css">
 </head>
 <body>
@@ -69,7 +69,7 @@
       </header>
       <div class="prose">
         <p class="btn-row"><a class="btn btn-primary" href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases/latest" rel="noopener">Direct Download APK</a> <a class="btn btn-secondary" href="https://github.com/Sentinel-Watch-OSP/sentinel-android" rel="noopener">Source code</a></p>
-        <h2>Current version: V6.0.0</h2><p class="muted">Released <time datetime="2026-11-29">29 November 2026</time> · <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases/tag/V6.0.0" rel="noopener">Release Notes</a> · <a href="../changelog/">Earlier releases</a></p>
+        <h2>Current version: V6.1.0</h2><p class="muted">Released <time datetime="2027-01-01">1 January 2027</time> · <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases/tag/v6.1.0" rel="noopener">Release Notes</a> · <a href="../changelog/">Earlier releases</a></p>
         <h3>Install with Obtainium</h3>
         <p><a href="https://obtainium.imranr.dev/" rel="noopener">Obtainium</a> installs and updates Android apps straight from their GitHub releases, so you get every new Sentinel version as soon as it is published.</p>
         <ol>
@@ -90,31 +90,41 @@
           <li><strong>From an older version</strong> (the Samourai-era builds before V5.1.0): those builds were signed with a different key, so Android will not install over them. Uninstall the old app first, then install.</li>
         </ul>
         <aside class="callout" role="note"><span class="emoji" aria-hidden="true">⚠️</span><div><p>Uninstalling removes Sentinel's data. <a href="../docs/backup/">Export a backup</a> first, then import it after installing the new version.</p></div></aside>
-        <h3>Verify your download</h3><p>APK: <code>Sentinel_V6.0.0_production.apk</code> (58.3 MB)</p><p>SHA-256 (as published by GitHub):<br><code class="hash">535ecc6ad1a425fa8d077b33c87ecaa48a20b75d359ab0d1ee18328af6f77401</code></p>
-        <p>Each release on <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases" rel="noopener">GitHub releases</a> carries the APK plus <code>SHA256SUMS</code> and <code>SHA256SUMS.asc</code> (a PGP signature of the checksums).</p>
-        <p>This release carries all three files: <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases/tag/V6.0.0" rel="noopener">V6.0.0 on GitHub</a>.</p>
+        <h3>Verify your download</h3><p>APK: <code>Sentinel_v6.1.0_production.apk</code> (58.8 MB)</p><p>SHA-256 (as published by GitHub):<br><code class="hash">cd796b4fa9d416ad61fded26f8ee9fb60492188a28a5b20daa378415a5471a7e</code></p>
+        <p>From V6.1.0, releases are signed with BIP47 payment codes instead of PGP. Each release needs valid signatures from two of the three release signers: Max Tannahill, Tetragrammalol and Wandering King. Their payment codes are <a href="#release-signers">listed below</a>.</p>
+        <p>You check a release on a computer. You need Git, Python 3.9 or later, and <code>apksigner</code> from the Android SDK build tools on your <code>PATH</code>.</p>
         <ol>
-          <li>Download the APK, <code>SHA256SUMS</code> and <code>SHA256SUMS.asc</code> from the <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases/latest" rel="noopener">latest release</a> into one folder.</li>
-          <li>Import the developer's <a href="https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x01FEE827374CDE450791DC311077741E06A8C385" rel="noopener">PGP public key</a> and check its fingerprint:<br><code class="hash">01FE E827 374C DE45 0791 DC31 1077 741E 06A8 C385</code></li>
-          <li>Verify the signature, then the APK's checksum:</li>
+          <li>Download these files from <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases/tag/v6.1.0" rel="noopener">V6.1.0 on GitHub</a> into one folder, named <code>sentinel-6.1.0</code> in the commands below: the APK, the source zip, <code>SHA256SUMS</code>, <code>MESSAGE.txt</code>, <code>UPDATE-NOTICE.txt</code>, and every file with <code>BIP47-SIGNATURE</code> in its name.</li>
+          <li>In the directory that contains that folder, get the Sentinel source code and run its release checker:</li>
         </ol>
+        <div class="code-scroll"><pre><code>git clone --branch v6.1.0 --depth 1 https://github.com/Sentinel-Watch-OSP/sentinel-android
+sentinel-android/tools/sentinel-release/sentinel-release verify sentinel-6.1.0</code></pre></div>
+        <p>The last line must be exactly <code>OK</code>. If it is anything else, do not install the APK.</p>
+        <p>The <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/blob/master/docs/verifying.md" rel="noopener">verification guide on GitHub</a> explains each check and what the other results mean.</p>
+        <p class="muted">Optional: on your phone, <a href="https://github.com/soupslurpr/AppVerifier" rel="noopener">AppVerifier</a> can compare the installed app's SHA-256 certificate hash with this value:<br><code class="hash">79655c78081589e256d098f737d32b54788bff1ad1d8f66b131a6a5316d21894</code></p>
+        <h4 id="release-signers">Release signers</h4>
+        <p>Each release needs valid signatures from 2 of these 3 payment codes. Check that they match the <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/blob/master/docs/release-signers.md" rel="noopener">signer list on GitHub</a>. The release checker reads its list from the source code you downloaded, in <code>docs/release-signers.md</code>.</p>
+        <p><strong>Max Tannahill</strong><br><code class="hash" data-signer-code="maxtannahill">PM8TJfHaHuh5xgKoEbrkWaBtytb8qrRNYdmHzxiFcvacD6HpyyxvSV3VLKYsr6UvMxB4jvJP4xxNvCp2pRY3cJPNmLB2L8nYEttaFVszXSBjXNMy8cD9</code></p>
+        <p><strong>Tetragrammalol</strong><br><code class="hash" data-signer-code="tetragrammalol">PM8TJRpdSJGjTNo3BqjLFk6CtXE2fB2D4YQdM3AokZ6dUgTqBSP8mANHZcb77K4wUwo5EKaEQKye7RT6W4m2FUh1ZUwRPtxkNPjtF27JUotwRnJjCHhm</code></p>
+        <p><strong>Wandering King</strong><br><code class="hash" data-signer-code="wanderingking">PM8TJef8p1cVFT7E7AksqERV4zXTnkZJCbnKjZxP7bgSUrDqNjDGdTvEwRPbibJKha4y8sZ5apm3g6TyFvwMiZMDGWtE9cT1qKeoRcTbouJFa3SGkitd</code></p>
+        <h4>V6.0.0 and V5.2.0</h4>
+        <p>These releases were signed with PGP. Download the APK, <code>SHA256SUMS</code> and <code>SHA256SUMS.asc</code> for that version from <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/releases" rel="noopener">GitHub releases</a> into one folder. Import the developer's <a href="https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x01FEE827374CDE450791DC311077741E06A8C385" rel="noopener">PGP public key</a> and check its fingerprint:<br><code class="hash">01FE E827 374C DE45 0791 DC31 1077 741E 06A8 C385</code></p>
         <div class="code-scroll"><pre><code>gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 01FEE827374CDE450791DC311077741E06A8C385
 gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing</code></pre></div>
-        <p class="muted">The signature check should report a good signature from the key above, and the checksum check should print <code>OK</code> for the APK.</p>
-        <p>The <a href="https://github.com/Sentinel-Watch-OSP/sentinel-android/blob/master/docs/verifying.md" rel="noopener">verification guide on GitHub</a> goes through each step in more detail, including macOS and Windows.</p>
-        <p class="muted">Optional: an APK's signing certificate can also be checked with <code>apksigner verify --print-certs</code> (Android SDK build tools) or on your phone with <a href="https://github.com/soupslurpr/AppVerifier" rel="noopener">AppVerifier</a>, by comparing its SHA-256 certificate hash with this value:<br><code class="hash">79655c78081589e256d098f737d32b54788bff1ad1d8f66b131a6a5316d21894</code></p>
+        <h4>Tor</h4>
         <p>Tor onion address: <code>http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/</code></p>
         <p>Check it against the signed copy in <a href="../onion.txt">onion.txt</a>:</p>
         <div class="code-scroll"><pre><code>gpg --verify onion.txt</code></pre></div>
         <p>The signature must be from fingerprint <code class="hash">01FE E827 374C DE45 0791 DC31 1077 741E 06A8 C385</code>.</p>
-        <p>Download over Tor (these links only work in Tor Browser): <a href="http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/apk/V6.0.0/Sentinel_V6.0.0_production.apk" rel="noopener">APK</a> · <a href="http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/apk/V6.0.0/SHA256SUMS" rel="noopener">SHA256SUMS</a> · <a href="http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/apk/V6.0.0/SHA256SUMS.asc" rel="noopener">SHA256SUMS.asc</a></p>
+        <p>V6.1.0 is only on GitHub for now. The Tor download will follow.</p>
+        <p>Download V6.0.0 over Tor (older version; these links only work in Tor Browser): <a href="http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/apk/V6.0.0/Sentinel_V6.0.0_production.apk" rel="noopener">APK</a> · <a href="http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/apk/V6.0.0/SHA256SUMS" rel="noopener">SHA256SUMS</a> · <a href="http://sentineljv6ophdumeyqnwybcwv5c7ynmwnccgipwtaey2k5cvxzzpad.onion/apk/V6.0.0/SHA256SUMS.asc" rel="noopener">SHA256SUMS.asc</a></p>
       </div>
     </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-row">
-      <p class="footer-copy">&copy; 2026 Sentinel Watch Open Source Project</p>
+      <p class="footer-copy">&copy; <span data-copyright-year>2027</span> Sentinel Watch Open Source Project</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../privacy-policy/">Privacy Policy</a>
         <a class="footer-icon" href="https://github.com/Sentinel-Watch-OSP/sentinel-android" rel="noopener" aria-label="GitHub" title="Sentinel on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
